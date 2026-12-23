@@ -31,6 +31,17 @@ function moveChair(x){document.querySelector("#chair").setAttribute("position",{
 function wall(c){document.querySelector("#backWall").setAttribute("color",c);}
 function floor(c){document.querySelector("#floor").setAttribute("color",c);}
   function resetRoom(){color("#B39DDB");moveChair(0);wall("#C08081");floor("#626B78");}
+  document.querySelector("#enter").addEventListener("click", async () => {
+  const scene = document.querySelector("a-scene");
+  const status = document.querySelector("#status");
+
+  try {
+    await scene.enterVR();
+  } catch (error) {
+    status.textContent = "VR غير متاح على هذا المتصفح أو يحتاج نظارة متوافقة";
+    console.error(error);
+  }
+});
  </script>
 </body>
 </html>
